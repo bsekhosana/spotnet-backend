@@ -37,6 +37,7 @@ $app->withMiddleware(function (Middleware $middleware) {
         'verified'  => \App\Http\Middleware\EnsureEmailIsVerified::class,
         'last_seen' => \App\Http\Middleware\LastSeen::class,
         'otp'       => \App\Http\Middleware\OTP::class,
+        'role'      => \App\Http\Middleware\RoleMiddleware::class,
     ]);
 });
 

@@ -37,3 +37,10 @@ Route::controller(\App\Http\Controllers\Guest\TestController::class)->prefix('te
     Route::get('otp', 'otpForm')->name('otp');
 
 });
+
+// Public feedback routes
+Route::controller(\App\Http\Controllers\Guest\PublicFeedbackController::class)->prefix('f')->name('feedback.')->group(function () {
+    Route::get('{code}', 'show')->name('show');
+    Route::post('{code}', 'store')->name('store');
+    Route::get('{code}/thanks', 'thanks')->name('thanks');
+});

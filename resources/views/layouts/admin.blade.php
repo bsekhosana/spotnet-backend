@@ -21,6 +21,7 @@
         <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
         <link rel="manifest" href="{{ url('manifest.json') }}">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,600,700,900">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
         <script type="application/javascript" src="{{ asset('js/theme.js') }}" nonce="{{ csp_nonce() }}" integrity="sha384-bgx2k50Vnxz+cBmbhGKnVKJCv1wS20n9tG6q9IeB3VFSnCOAnZC5pM3Vf71RGZfn" crossorigin="anonymous"></script>
         @stack('head')
     </head>

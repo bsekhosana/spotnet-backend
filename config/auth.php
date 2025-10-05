@@ -45,15 +45,17 @@ return [
             'provider' => 'admins',
         ],
 
-        'user_api' => [
-            'driver' => 'token',
+        'api' => [
+            'driver' => 'sanctum',
             'provider' => 'users',
-            'hash' => false,
+        ],
+        'user_api' => [
+            'driver' => 'sanctum',
+            'provider' => 'users',
         ],
         'admin_api' => [
-            'driver' => 'token',
+            'driver' => 'sanctum',
             'provider' => 'admins',
-            'hash' => false,
         ],
     ],
 

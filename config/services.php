@@ -49,4 +49,9 @@ return [
         'password' => env('API_PASSWORD'),
     ],
 
+    'ai_verification' => [
+        'endpoint' => env('AI_VERIFICATION_ENDPOINT'),
+        'api_key' => env('AI_VERIFICATION_API_KEY'),
+    ],
+
 ];

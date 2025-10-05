@@ -16,9 +16,21 @@ class DatabaseSeeder extends Seeder
         /* ---------------------------- */
 
         $this->call([
+            // Initial system data (must run first)
+            \Database\Seeders\Initial\LookupValuesSeeder::class,
+            \Database\Seeders\Initial\SystemSettingsSeeder::class,
+            \Database\Seeders\Initial\DeviceTypesSeeder::class,
+            \Database\Seeders\Initial\FeedbackCategoriesSeeder::class,
+            \Database\Seeders\Initial\CirclesSeeder::class,
+            \Database\Seeders\Initial\RoleSeeder::class,
+
+            // Existing seeders
             SettingSeeder::class,
             AdminSeeder::class,
             UserSeeder::class,
+
+            // Demo data (optional - for testing)
+            DemoDataSeeder::class,
         ]);
 
         /* ---------------------------- */

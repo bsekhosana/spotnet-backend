@@ -11,10 +11,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Laravel\Sanctum\HasApiTokens;
 
 class Admin extends CrudAuthModel
 {
-    use HasFactory, MustVerifyEmail, Notifiable, SoftDeletes, TwoFactorAuth;
+    use HasApiTokens, HasFactory, MustVerifyEmail, Notifiable, SoftDeletes, TwoFactorAuth;
 
     /**
      * The attributes that are mass assignable.

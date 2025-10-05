@@ -20,48 +20,141 @@
     </header>
     <!-- Main page content-->
     <div class="container-xl px-4 mt-n10">
+        <!-- Statistics Cards -->
         <div class="row">
-            <div class="col-xl-4 mb-4">
-                <!-- Dashboard example card 1-->
-                <a class="card lift h-100" href="#!">
-                    <div class="card-body d-flex justify-content-center flex-column">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div class="me-3">
-                                <i class="fas fa-fw fa-box text-primary mb-3" style="font-size: 2rem;"></i>
-                                <h5>Powerful Components</h5>
-                                <div class="text-muted small">To create informative visual elements on your pages</div>
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Operators</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $totalOperators }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-users fa-2x text-gray-300"></i>
                             </div>
                         </div>
                     </div>
-                </a>
+                </div>
             </div>
-            <div class="col-xl-4 mb-4">
-                <!-- Dashboard example card 2-->
-                <a class="card lift h-100" href="#!">
-                    <div class="card-body d-flex justify-content-center flex-column">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div class="me-3">
-                                <i class="fas fa-fw fa-book text-primary mb-3" style="font-size: 2rem;"></i>
-                                <h5>Documentation</h5>
-                                <div class="text-muted small">To keep you on track when working with our toolkit</div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Total Revenue</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">${{ number_format($totalRevenue, 2) }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
                             </div>
                         </div>
                     </div>
-                </a>
+                </div>
             </div>
-            <div class="col-xl-4 mb-4">
-                <!-- Dashboard example card 3-->
-                <a class="card lift h-100" href="#!">
-                    <div class="card-body d-flex justify-content-center flex-column">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div class="me-3">
-                                <i class="fas fa-fw fa-table text-primary mb-3" style="font-size: 2rem;"></i>
-                                <h5>Pages &amp; Layouts</h5>
-                                <div class="text-muted small">To help get you started when building your new UI</div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Active Sessions</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $activeSessions }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-wifi fa-2x text-gray-300"></i>
                             </div>
                         </div>
                     </div>
-                </a>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Total Devices</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $totalDevices }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-mobile-alt fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Statistics -->
+        <div class="row">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-secondary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">Total Vouchers</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $totalVouchers }}</div>
+                                <div class="text-xs text-muted">Active: {{ $activeVouchers }} | Used: {{ $usedVouchers }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-ticket-alt fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-dark shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-dark text-uppercase mb-1">Total Sessions</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $totalSessions }}</div>
+                                <div class="text-xs text-muted">{{ number_format($totalSessionTime) }} minutes total</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-clock fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-danger shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Device Status</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $activeDevices }}</div>
+                                <div class="text-xs text-muted">Active | {{ $offlineDevices }} offline</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-server fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-light shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-light text-uppercase mb-1">Feedback</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $totalFeedback }}</div>
+                                <div class="text-xs text-muted">Total reviews</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-star fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="row">
@@ -79,11 +172,55 @@
                         <div class="tab-content" id="dashboardNavContent">
                             <!-- Dashboard Tab Pane 1-->
                             <div class="tab-pane fade show active" id="overview" role="tabpanel" aria-labelledby="overview-pill">
-                                <div class="chart-area mb-4 mb-lg-0" style="height: 20rem"><canvas id="myAreaChart" width="100%" height="30"></canvas></div>
+                                <div class="chart-area mb-4 mb-lg-0" style="height: 20rem">
+                                    <canvas id="revenueChart" width="100%" height="30"></canvas>
+                                </div>
                             </div>
                             <!-- Dashboard Tab Pane 2-->
                             <div class="tab-pane fade" id="activities" role="tabpanel" aria-labelledby="activities-pill">
-
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Time</th>
+                                                <th>Activity</th>
+                                                <th>Operator</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @forelse($recentSessions as $session)
+                                                <tr>
+                                                    <td class="text-muted">{{ $session->created_at->diffForHumans() }}</td>
+                                                    <td>
+                                                        Session started
+                                                        @if($session->voucher)
+                                                            <a href="{{ route('admin.vouchers.show', $session->voucher) }}" class="fw-bold">#{{ $session->voucher->code }}</a>
+                                                        @endif
+                                                    </td>
+                                                    <td>
+                                                        @if($session->voucher && $session->voucher->operator)
+                                                            <a href="{{ route('admin.operators.show', $session->voucher->operator) }}" class="fw-bold">{{ $session->voucher->operator->name }}</a>
+                                                        @else
+                                                            <span class="text-muted">N/A</span>
+                                                        @endif
+                                                    </td>
+                                                    <td>
+                                                        @if($session->ended_at)
+                                                            <span class="badge bg-success">Completed</span>
+                                                        @else
+                                                            <span class="badge bg-primary">Active</span>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="4" class="text-center text-muted">No recent sessions</td>
+                                                </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -107,86 +244,32 @@
                             </div>
                             <div class="card-body">
                                 <div class="timeline timeline-xs">
-                                    <!-- Timeline Item 1-->
-                                    <div class="timeline-item">
-                                        <div class="timeline-item-marker">
-                                            <div class="timeline-item-marker-text">27 min</div>
-                                            <div class="timeline-item-marker-indicator bg-green"></div>
+                                    @forelse($recentSessions->take(7) as $session)
+                                        <div class="timeline-item">
+                                            <div class="timeline-item-marker">
+                                                <div class="timeline-item-marker-text">{{ $session->created_at->diffForHumans() }}</div>
+                                                <div class="timeline-item-marker-indicator {{ $session->ended_at ? 'bg-green' : 'bg-blue' }}"></div>
+                                            </div>
+                                            <div class="timeline-item-content">
+                                                @if($session->ended_at)
+                                                    Session completed!
+                                                @else
+                                                    Session started!
+                                                @endif
+                                                @if($session->voucher)
+                                                    <a class="fw-bold" href="{{ route('admin.vouchers.show', $session->voucher) }}">#{{ $session->voucher->code }}</a>
+                                                    @if($session->voucher->operator)
+                                                        by {{ $session->voucher->operator->name }}
+                                                    @endif
+                                                @endif
+                                            </div>
                                         </div>
-                                        <div class="timeline-item-content">
-                                            New order placed!
-                                            <a class="fw-bold" href="#!">Order #2912</a>
-                                            has been successfully placed.
+                                    @empty
+                                        <div class="text-center text-muted py-4">
+                                            <i class="fas fa-inbox fa-2x mb-2"></i>
+                                            <div>No recent activity</div>
                                         </div>
-                                    </div>
-                                    <!-- Timeline Item 2-->
-                                    <div class="timeline-item">
-                                        <div class="timeline-item-marker">
-                                            <div class="timeline-item-marker-text">58 min</div>
-                                            <div class="timeline-item-marker-indicator bg-blue"></div>
-                                        </div>
-                                        <div class="timeline-item-content">
-                                            Your
-                                            <a class="fw-bold" href="#!">weekly report</a>
-                                            has been generated and is ready to view.
-                                        </div>
-                                    </div>
-                                    <!-- Timeline Item 3-->
-                                    <div class="timeline-item">
-                                        <div class="timeline-item-marker">
-                                            <div class="timeline-item-marker-text">2 hrs</div>
-                                            <div class="timeline-item-marker-indicator bg-purple"></div>
-                                        </div>
-                                        <div class="timeline-item-content">
-                                            New user
-                                            <a class="fw-bold" href="#!">Valerie Luna</a>
-                                            has registered
-                                        </div>
-                                    </div>
-                                    <!-- Timeline Item 4-->
-                                    <div class="timeline-item">
-                                        <div class="timeline-item-marker">
-                                            <div class="timeline-item-marker-text">1 day</div>
-                                            <div class="timeline-item-marker-indicator bg-yellow"></div>
-                                        </div>
-                                        <div class="timeline-item-content">Server activity monitor alert</div>
-                                    </div>
-                                    <!-- Timeline Item 5-->
-                                    <div class="timeline-item">
-                                        <div class="timeline-item-marker">
-                                            <div class="timeline-item-marker-text">1 day</div>
-                                            <div class="timeline-item-marker-indicator bg-green"></div>
-                                        </div>
-                                        <div class="timeline-item-content">
-                                            New order placed!
-                                            <a class="fw-bold" href="#!">Order #2911</a>
-                                            has been successfully placed.
-                                        </div>
-                                    </div>
-                                    <!-- Timeline Item 6-->
-                                    <div class="timeline-item">
-                                        <div class="timeline-item-marker">
-                                            <div class="timeline-item-marker-text">1 day</div>
-                                            <div class="timeline-item-marker-indicator bg-purple"></div>
-                                        </div>
-                                        <div class="timeline-item-content">
-                                            Details for
-                                            <a class="fw-bold" href="#!">Marketing and Planning Meeting</a>
-                                            have been updated.
-                                        </div>
-                                    </div>
-                                    <!-- Timeline Item 7-->
-                                    <div class="timeline-item">
-                                        <div class="timeline-item-marker">
-                                            <div class="timeline-item-marker-text">2 days</div>
-                                            <div class="timeline-item-marker-indicator bg-green"></div>
-                                        </div>
-                                        <div class="timeline-item-content">
-                                            New order placed!
-                                            <a class="fw-bold" href="#!">Order #2910</a>
-                                            has been successfully placed.
-                                        </div>
-                                    </div>
+                                    @endforelse
                                 </div>
                             </div>
                         </div>
@@ -232,149 +315,81 @@
                         <div class="card mb-4">
                             <div class="card-header">People</div>
                             <div class="card-body">
-                                <!-- Item 1-->
-                                <div class="d-flex align-items-center justify-content-between mb-4">
-                                    <div class="d-flex align-items-center flex-shrink-0 me-3">
-                                        <div class="avatar avatar-xl me-3 bg-gray-200"><img class="avatar-img img-fluid" src="{{ asset('images/placeholders/avatar.png') }}" alt="" /></div>
-                                        <div class="d-flex flex-column fw-bold">
-                                            <a class="line-height-normal mb-1" href="#!">Sid Rooney</a>
-                                            <div class="small text-muted line-height-normal">Position</div>
+                                @forelse($topOperators as $index => $operator)
+                                    <div class="d-flex align-items-center justify-content-between {{ $index < 5 ? 'mb-4' : '' }}">
+                                        <div class="d-flex align-items-center flex-shrink-0 me-3">
+                                            <div class="avatar avatar-xl me-3 bg-primary text-white d-flex align-items-center justify-content-center">
+                                                <span class="fw-bold">{{ substr($operator->name, 0, 1) }}</span>
+                                            </div>
+                                            <div class="d-flex flex-column fw-bold">
+                                                <a class="line-height-normal mb-1" href="{{ route('admin.operators.show', $operator) }}">{{ $operator->name }}</a>
+                                                <div class="small text-muted line-height-normal">
+                                                    ${{ number_format(($operator->payments_sum_amount_cents ?? 0) / 100, 2) }} revenue
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="dropdown no-caret">
+                                            <button class="btn btn-icon dropdown-toggle" id="dropdownPeople{{ $index + 1 }}" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-fw fa-ellipsis-vertical"></i></button>
+                                            <div class="dropdown-menu dropdown-menu-end animated--fade-in-up" aria-labelledby="dropdownPeople{{ $index + 1 }}">
+                                                <a class="dropdown-item" href="{{ route('admin.operators.show', $operator) }}">View Details</a>
+                                                <a class="dropdown-item" href="{{ route('admin.operators.edit', $operator) }}">Edit</a>
+                                                <a class="dropdown-item" href="{{ route('admin.operators.index', ['search' => $operator->name]) }}">View Vouchers</a>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="dropdown no-caret">
-                                        <button class="btn btn-icon dropdown-toggle" id="dropdownPeople1" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-fw fa-ellipsis-vertical"></i></button>
-                                        <div class="dropdown-menu dropdown-menu-end animated--fade-in-up" aria-labelledby="dropdownPeople1">
-                                            <a class="dropdown-item" href="#!">Action</a>
-                                            <a class="dropdown-item" href="#!">Another action</a>
-                                            <a class="dropdown-item" href="#!">Something else here</a>
-                                        </div>
+                                @empty
+                                    <div class="text-center text-muted py-4">
+                                        <i class="fas fa-users fa-2x mb-2"></i>
+                                        <div>No operators found</div>
                                     </div>
-                                </div>
-                                <!-- Item 2-->
-                                <div class="d-flex align-items-center justify-content-between mb-4">
-                                    <div class="d-flex align-items-center flex-shrink-0 me-3">
-                                        <div class="avatar avatar-xl me-3 bg-gray-200"><img class="avatar-img img-fluid" src="{{ asset('images/placeholders/avatar.png') }}" alt="" /></div>
-                                        <div class="d-flex flex-column fw-bold">
-                                            <a class="line-height-normal mb-1" href="#!">Keelan Garza</a>
-                                            <div class="small text-muted line-height-normal">Position</div>
-                                        </div>
-                                    </div>
-                                    <div class="dropdown no-caret">
-                                        <button class="btn btn-icon dropdown-toggle" id="dropdownPeople2" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-fw fa-ellipsis-vertical"></i></button>
-                                        <div class="dropdown-menu dropdown-menu-end animated--fade-in-up" aria-labelledby="dropdownPeople2">
-                                            <a class="dropdown-item" href="#!">Action</a>
-                                            <a class="dropdown-item" href="#!">Another action</a>
-                                            <a class="dropdown-item" href="#!">Something else here</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Item 3-->
-                                <div class="d-flex align-items-center justify-content-between mb-4">
-                                    <div class="d-flex align-items-center flex-shrink-0 me-3">
-                                        <div class="avatar avatar-xl me-3 bg-gray-200"><img class="avatar-img img-fluid" src="{{ asset('images/placeholders/avatar.png') }}" alt="" /></div>
-                                        <div class="d-flex flex-column fw-bold">
-                                            <a class="line-height-normal mb-1" href="#!">Kaia Smyth</a>
-                                            <div class="small text-muted line-height-normal">Position</div>
-                                        </div>
-                                    </div>
-                                    <div class="dropdown no-caret">
-                                        <button class="btn btn-icon dropdown-toggle" id="dropdownPeople3" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-fw fa-ellipsis-vertical"></i></button>
-                                        <div class="dropdown-menu dropdown-menu-end animated--fade-in-up" aria-labelledby="dropdownPeople3">
-                                            <a class="dropdown-item" href="#!">Action</a>
-                                            <a class="dropdown-item" href="#!">Another action</a>
-                                            <a class="dropdown-item" href="#!">Something else here</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Item 4-->
-                                <div class="d-flex align-items-center justify-content-between mb-4">
-                                    <div class="d-flex align-items-center flex-shrink-0 me-3">
-                                        <div class="avatar avatar-xl me-3 bg-gray-200"><img class="avatar-img img-fluid" src="{{ asset('images/placeholders/avatar.png') }}" alt="" /></div>
-                                        <div class="d-flex flex-column fw-bold">
-                                            <a class="line-height-normal mb-1" href="#!">Kerri Kearney</a>
-                                            <div class="small text-muted line-height-normal">Position</div>
-                                        </div>
-                                    </div>
-                                    <div class="dropdown no-caret">
-                                        <button class="btn btn-icon dropdown-toggle" id="dropdownPeople4" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-fw fa-ellipsis-vertical"></i></button>
-                                        <div class="dropdown-menu dropdown-menu-end animated--fade-in-up" aria-labelledby="dropdownPeople4">
-                                            <a class="dropdown-item" href="#!">Action</a>
-                                            <a class="dropdown-item" href="#!">Another action</a>
-                                            <a class="dropdown-item" href="#!">Something else here</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Item 5-->
-                                <div class="d-flex align-items-center justify-content-between mb-4">
-                                    <div class="d-flex align-items-center flex-shrink-0 me-3">
-                                        <div class="avatar avatar-xl me-3 bg-gray-200"><img class="avatar-img img-fluid" src="{{ asset('images/placeholders/avatar.png') }}" alt="" /></div>
-                                        <div class="d-flex flex-column fw-bold">
-                                            <a class="line-height-normal mb-1" href="#!">Georgina Findlay</a>
-                                            <div class="small text-muted line-height-normal">Position</div>
-                                        </div>
-                                    </div>
-                                    <div class="dropdown no-caret">
-                                        <button class="btn btn-icon dropdown-toggle" id="dropdownPeople5" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-fw fa-ellipsis-vertical"></i></button>
-                                        <div class="dropdown-menu dropdown-menu-end animated--fade-in-up" aria-labelledby="dropdownPeople5">
-                                            <a class="dropdown-item" href="#!">Action</a>
-                                            <a class="dropdown-item" href="#!">Another action</a>
-                                            <a class="dropdown-item" href="#!">Something else here</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Item 6-->
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <div class="d-flex align-items-center flex-shrink-0 me-3">
-                                        <div class="avatar avatar-xl me-3 bg-gray-200"><img class="avatar-img img-fluid" src="{{ asset('images/placeholders/avatar.png') }}" alt="" /></div>
-                                        <div class="d-flex flex-column fw-bold">
-                                            <a class="line-height-normal mb-1" href="#!">Wilf Ingram</a>
-                                            <div class="small text-muted line-height-normal">Position</div>
-                                        </div>
-                                    </div>
-                                    <div class="dropdown no-caret">
-                                        <button class="btn btn-icon dropdown-toggle" id="dropdownPeople6" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-fw fa-ellipsis-vertical"></i></button>
-                                        <div class="dropdown-menu dropdown-menu-end animated--fade-in-up" aria-labelledby="dropdownPeople6">
-                                            <a class="dropdown-item" href="#!">Action</a>
-                                            <a class="dropdown-item" href="#!">Another action</a>
-                                            <a class="dropdown-item" href="#!">Something else here</a>
-                                        </div>
-                                    </div>
-                                </div>
+                                @endforelse
                             </div>
                         </div>
                     </div>
                     <div class="col-xl-6 col-xxl-12">
-                        <!-- Project tracker card example-->
+                        <!-- Recent Feedback card-->
                         <div class="card card-header-actions mb-4">
                             <div class="card-header">
-                                Projects
-                                <a class="btn btn-sm btn-primary-soft text-primary" href="#!">Create New</a>
+                                Recent Feedback
+                                <a class="btn btn-sm btn-primary-soft text-primary" href="{{ route('admin.feedback.index') }}">View All</a>
                             </div>
                             <div class="card-body">
-                                <!-- Progress item 1-->
-                                <div class="d-flex align-items-center justify-content-between small mb-1">
-                                    <div class="fw-bold">Server Setup</div>
-                                    <div class="small">25%</div>
-                                </div>
-                                <div class="progress mb-3"><div class="progress-bar bg-danger" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div></div>
-                                <!-- Progress item 2-->
-                                <div class="d-flex align-items-center justify-content-between small mb-1">
-                                    <div class="fw-bold">Database Migration</div>
-                                    <div class="small">50%</div>
-                                </div>
-                                <div class="progress mb-3"><div class="progress-bar bg-warning" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div></div>
-                                <!-- Progress item 3-->
-                                <div class="d-flex align-items-center justify-content-between small mb-1">
-                                    <div class="fw-bold">Version Release</div>
-                                    <div class="small">75%</div>
-                                </div>
-                                <div class="progress mb-3"><div class="progress-bar bg-info" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div></div>
-                                <!-- Progress item 4-->
-                                <div class="d-flex align-items-center justify-content-between small mb-1">
-                                    <div class="fw-bold">Product Listings</div>
-                                    <div class="small">100%</div>
-                                </div>
-                                <div class="progress"><div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div></div>
+                                @forelse($recentFeedback as $feedback)
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-3">
+                                                @for($i = 1; $i <= 5; $i++)
+                                                    @if($i <= $feedback->rating)
+                                                        <i class="fas fa-star text-warning"></i>
+                                                    @else
+                                                        <i class="fas fa-star text-gray-300"></i>
+                                                    @endif
+                                                @endfor
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">{{ $feedback->operator->name ?? 'Unknown' }}</div>
+                                                @if($feedback->message)
+                                                    <div class="small text-muted">{{ Str::limit($feedback->message, 50) }}</div>
+                                                @endif
+                                                <div class="small text-muted">{{ $feedback->created_at->diffForHumans() }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="dropdown no-caret">
+                                            <button class="btn btn-icon dropdown-toggle" id="dropdownFeedback{{ $feedback->id }}" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-fw fa-ellipsis-vertical"></i></button>
+                                            <div class="dropdown-menu dropdown-menu-end animated--fade-in-up" aria-labelledby="dropdownFeedback{{ $feedback->id }}">
+                                                <a class="dropdown-item" href="{{ route('admin.feedback.show', $feedback) }}">View Details</a>
+                                                @if($feedback->operator)
+                                                    <a class="dropdown-item" href="{{ route('admin.operators.show', $feedback->operator) }}">View Operator</a>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="text-center text-muted py-4">
+                                        <i class="fas fa-star fa-2x mb-2"></i>
+                                        <div>No feedback yet</div>
+                                    </div>
+                                @endforelse
                             </div>
                         </div>
                     </div>
@@ -385,5 +400,51 @@
 @endsection
 
 @push('scripts')
-    @vite(['resources/js/admin/chart-area-demo.js', 'resources/js/admin/chart-bar-demo.js', 'resources/js/admin/chart-pie-demo.js'])
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Revenue Chart
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        const revenueData = @json($revenueData);
+
+        const labels = revenueData.map(item => {
+            const date = new Date(item.month + '-01');
+            return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+        });
+
+        const data = revenueData.map(item => item.revenue);
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Revenue ($)',
+                    data: data,
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                    tension: 0.1,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toFixed(2);
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
 @endpush

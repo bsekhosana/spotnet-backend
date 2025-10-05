@@ -125,9 +125,12 @@ trait CrudRoutes
     {
         $plural_model = self::snakePluralModelName($model);
 
+        // Use 'admin' prefix for admin routes instead of auth driver
+        $prefix = 'admin';
+
         return static::$nested_parent
-            ? sprintf('%s.%s.%s.%s', \Auth::getDefaultDriver(), static::$nested_parent, $plural_model, $crud)
-            : sprintf('%s.%s.%s', \Auth::getDefaultDriver(), $plural_model, $crud);
+            ? sprintf('%s.%s.%s.%s', $prefix, static::$nested_parent, $plural_model, $crud)
+            : sprintf('%s.%s.%s', $prefix, $plural_model, $crud);
     }
 
     /**
@@ -145,6 +148,6 @@ trait CrudRoutes
 
         $words[] = \Str::plural($last_word);
 
-        return strtolower(implode('_', $words));
+        return strtolower(implode('-', $words));
     }
 }
