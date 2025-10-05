@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-ZA" data-bs-theme="auto">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="theme-color" content="#f9322c"/>
+        <meta property="csp-nonce" content="{{ csp_nonce() }}">
+        @stack('meta')
+        <title>@yield('page_title', config('app.name'))</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        @vite(['resources/js/guest.js'])
+        <meta name="apple-mobile-web-app-title" content="{{ config('app.name') }}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+        <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('favicon-96x96.png') }}">
+        <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('favicon-48x48.png') }}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+        <link rel="manifest" href="{{ url('manifest.json') }}">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,600,700,900">
+        <script type="application/javascript" src="{{ asset('js/theme.js') }}" nonce="{{ csp_nonce() }}" integrity="sha384-bgx2k50Vnxz+cBmbhGKnVKJCv1wS20n9tG6q9IeB3VFSnCOAnZC5pM3Vf71RGZfn" crossorigin="anonymous"></script>
+        @stack('head')
+    </head>
+    <body>
+        <div id="app">
+            @include('partials.guest.navbar')
+
+            <main role="main" class="py-4">
+                @yield('content')
+            </main>
+
+            @include('partials.guest.footer')
+            <x-sweet-alert/>
+        </div>
+        @stack('scripts')
+    </body>
+</html>

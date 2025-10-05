@@ -1,0 +1,19 @@
+// Fonts (will be swopped-out by CloudFlare when importing from <head> but will fail CSP)
+//@import url('https://fonts.googleapis.com/css?family=Poppins:300,400,600,700,900');
+//@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500,700');
+//@import './fonts/inter.css';
+//@import './fonts/jetbrains-mono.css';
+
+// Variables
+@import 'guest/variables';
+
+// Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// Packages
+@import 'sweetalert2/dist/sweetalert2.min.css';
+//@import 'flatpickr/dist/flatpickr.css';
+
+// Custom SCSS
+@import 'guest/custom';
+@import 'guest/dark-mode';

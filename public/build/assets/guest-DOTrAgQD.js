@@ -1,0 +1,2 @@
+import{_ as d}from"./SweetAlert-BQxzzxM2.js";window.addEventListener("DOMContentLoaded",r=>{const t=document.body.querySelector("#logout-form-btn");t&&t.addEventListener("click",e=>{e.preventDefault(),document.getElementById("logout-form").submit()});const n=document.body.querySelector("#resend-otp-btn");n&&n.addEventListener("click",e=>{e.preventDefault(),document.getElementById("resend-otp").submit()})});const o=vueApp({});o.component("sweet",d);o.mount("#app");
+//# sourceMappingURL=guest-DOTrAgQD.js.map
